@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#11151a">
+  <title>Slice Runner — City Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="3D city driving game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Slice Runner home"><span class="brand-mark">S</span><span>SLICE<span class="brand-light">RUNNER</span><small>CITY DELIVERY CO.</small></span></a>
+      <div class="top-stats"><div class="stat-pill"><span class="pulse"></span><span id="shift-label">ON SHIFT</span></div><div class="cash-pill"><span class="coin">$</span><strong id="cash">$120</strong></div></div>
+    </header>
+    <section class="mission-card">
+      <div class="mission-head"><span class="eyebrow" id="mission-kicker">YOUR FIRST RUN</span><span class="order-tag" id="order-tag">ORDER #001</span></div>
+      <h1 id="mission-title">Hot out<br>the oven.</h1>
+      <p id="mission-copy">A fresh pie is waiting. Follow the route to your customer.</p>
+      <div class="destination"><span class="dest-icon" id="dest-icon">↗</span><span><small>NEXT STOP</small><strong id="destination-name">PIAZZA PIZZERIA</strong></span><span class="distance" id="distance">—</span></div>
+      <div class="route-progress"><span id="route-progress"></span></div>
+      <div class="mission-foot"><span><i class="dot green"></i><span id="mission-status">PIZZA IS READY</span></span><span id="time-status">NO RUSH</span></div>
+    </section>
+    <section class="map-card"><div class="map-head"><span>THE NEIGHBORHOOD</span><span class="map-live"><i class="dot"></i> LIVE</span></div><canvas id="minimap" width="240" height="180"></canvas><div class="map-legend"><span><i class="legend-player"></i> YOU</span><span><i class="legend-target"></i> DESTINATION</span></div></section>
+    <div class="speed-card"><div><span class="eyebrow">SPEED</span><span class="speed-value"><b id="speed">00</b><small>MPH</small></span></div><div class="speed-meter"><span id="speed-meter"></span></div></div>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="delivery-banner" id="delivery-banner"><span class="banner-icon">✦</span><span><strong>DELIVERY COMPLETE</strong><small>Back to the shop to collect your pay</small></span><span class="banner-arrow">↗</span></div>
+    <div class="controls-hint"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="hint-copy">DRIVE</span><span class="hint-sep">·</span><span class="key">SPACE</span><span class="hint-copy">BRAKE</span></div>
+    <div class="touch-controls" aria-label="Driving controls"><button class="touch-btn left" data-control="left" aria-label="Steer left">‹</button><button class="touch-btn right" data-control="right" aria-label="Steer right">›</button><button class="touch-btn brake" data-control="brake" aria-label="Brake">BRAKE</button><button class="touch-btn gas" data-control="gas" aria-label="Accelerate">▲</button></div>
+    <button id="garage-button" class="garage-button"><span>▤</span> GARAGE <span class="garage-count" id="garage-count">1/4</span></button>
+    <aside class="garage-panel" id="garage-panel" aria-hidden="true"><div class="garage-title"><div><span class="eyebrow">THE GARAGE</span><h2>Pick your ride.</h2></div><button class="close-button" id="garage-close" aria-label="Close garage">×</button></div><p class="garage-intro">A better set of wheels makes every run a little sweeter.</p><div class="car-list" id="car-list"></div><div class="garage-note">EARN CASH ON DELIVERIES TO UNLOCK MORE CARS</div></aside>
+    <div class="toast-layer" id="toast-layer"></div>
+    <div class="mobile-tip">Touch controls ready · Landscape recommended</div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
